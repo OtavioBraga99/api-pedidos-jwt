@@ -1,0 +1,78 @@
+2026-12-22 14:53:00.030771-03:00 jdbc[4]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "USUARIOS" not found; SQL statement:
+select * from usuarios [42102-252]
+2026-12-22 14:56:46.321767-03:00 jdbc[4]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "FLYWAY_SCHEMA_HISTORY" not found (candidates are: "flyway_schema_history"); SQL statement:
+SELECT installed_rank, version, description, script, success 
+FROM FLYWAY_SCHEMA_HISTORY [42103-252]
+2026-12-22 14:56:56.113763-03:00 jdbc[4]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "FLYWAY_SCHEMA_HISTORY" not found (candidates are: "flyway_schema_history"); SQL statement:
+SELECT installed_rank, version, description, script, success 
+FROM FLYWAY_SCHEMA_HISTORY [42103-252]
+2026-12-22 14:56:57.153025-03:00 jdbc[4]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "FLYWAY_SCHEMA_HISTORY" not found (candidates are: "flyway_schema_history"); SQL statement:
+SELECT installed_rank, version, description, script, success 
+FROM FLYWAY_SCHEMA_HISTORY [42103-252]
+2026-12-22 14:56:58.017518-03:00 jdbc[4]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "FLYWAY_SCHEMA_HISTORY" not found (candidates are: "flyway_schema_history"); SQL statement:
+SELECT installed_rank, version, description, script, success 
+FROM FLYWAY_SCHEMA_HISTORY [42103-252]
+2026-12-22 14:57:36.292741-03:00 jdbc[4]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "FLYWAY_SCHEMA_HISTORY" not found (candidates are: "flyway_schema_history"); SQL statement:
+SELECT installed_rank, version, description, script, success 
+FROM flyway_schema_history [42103-252]
+2026-12-22 14:57:40.496403-03:00 jdbc[4]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "FLYWAY_SCHEMA_HISTORY" not found (candidates are: "flyway_schema_history"); SQL statement:
+SELECT installed_rank, version, description, script, success 
+FROM flyway_schema_history [42103-252]
+2026-12-22 14:58:28.441127-03:00 jdbc[4]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "[*]""flyway_schema_history"""; SQL statement:
+"flyway_schema_history" [42000-252]
+2026-12-22 14:58:44.988923-03:00 jdbc[4]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "select * [*]form flyway_schema_history"; SQL statement:
+select * form flyway_schema_history [42000-252]
+2026-12-22 14:58:47.117029-03:00 jdbc[4]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "select * [*]form flyway_schema_history"; SQL statement:
+select * form flyway_schema_history [42000-252]
+2026-12-22 14:59:10.508219-03:00 jdbc[4]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "select * [*]form flyway_schema_history"; SQL statement:
+select * form flyway_schema_history [42000-252]
+2026-12-22 14:59:13.783595-03:00 jdbc[4]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "select * [*]fromflyway_schema_history"; SQL statement:
+select * fromflyway_schema_history [42000-252]
+2026-12-22 14:59:15.063588-03:00 jdbc[4]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "FLYWAY_SCHEMA_HISTORY" not found (candidates are: "flyway_schema_history"); SQL statement:
+select * from flyway_schema_history [42103-252]
+2026-12-22 15:00:01.098980-03:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "FLYWAY_SCHEMA_HISTORY" not found (candidates are: "flyway_schema_history"); SQL statement:
+SELECT installed_rank, version, description, script, success 
+FROM FLYWAY_SCHEMA_HISTORY [42103-252]
+2026-12-22 15:00:19.231769-03:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "FLYWAY_SCHEMA_HISTORY" not found (candidates are: "flyway_schema_history"); SQL statement:
+SELECT installed_rank, version, description, script, success 
+FROM "FLYWAY_SCHEMA_HISTORY" [42103-252]
+2026-12-22 15:00:24.200379-03:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "FLYWAY_SCHEMA_HISTORY" not found (candidates are: "flyway_schema_history"); SQL statement:
+SELECT installed_rank, version, description, script, success 
+FROM "FLYWAY_SCHEMA_HISTORY" [42103-252]
+2026-12-22 15:00:58.528278-03:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "[*]installed_rank"; expected "INSERT"; SQL statement:
+installed_rank [42001-252]
+2026-12-22 15:01:03.935548-03:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "[*]installed_rank ""flyway_schema_history"""; expected "INSERT"; SQL statement:
+installed_rank "flyway_schema_history" [42001-252]
+2026-12-22 15:01:15.712542-03:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "select installed_rank version [*]description from ""flyway_schema_history"""; SQL statement:
+select installed_rank version description from "flyway_schema_history" [42000-252]
+2026-12-22 15:01:24.191330-03:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "INSTALLED_RANK" not found; SQL statement:
+select * from installed_rank [42102-252]
+2026-12-22 15:06:59.994264-03:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "USUARIOS" not found; SQL statement:
+SELECT * FROM usuarios [42102-252]
+2026-12-22 15:07:56.049952-03:00 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "USUARIOS" not found; SQL statement:
+SELECT * FROM usuarios [42102-252]
+2026-12-22 15:10:03.593775-03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "USUARIOS" not found; SQL statement:
+select * from usuarios [42102-252]

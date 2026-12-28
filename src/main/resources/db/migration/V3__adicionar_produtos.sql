@@ -1,0 +1,16 @@
+INSERT INTO produtos (nome, preco, quantidade)
+VALUES ('Teclado Mecânico', 249.90, 25),
+       ('Mouse Gamer', 159.90, 40),
+       ('Monitor 24 Polegadas', 899.00, 12),
+       ('Notebook', 3499.99, 5),
+       ('Headset Bluetooth', 299.90, 30),
+       ('Cadeira Gamer', 1199.00, 8),
+       ('SSD 1TB', 449.90, 35),
+       ('Memória RAM 16GB', 329.90, 50),
+       ('Placa de Vídeo', 2199.00, 6),
+       ('Fonte 650W', 399.90, 20),
+       ('Gabinete ATX', 279.90, 15),
+       ('Webcam Full HD', 189.90, 0),
+       ('Microfone USB', 229.90, 18),
+       ('Mousepad Grande', 59.90, 80),
+       ('Hub USB', 89.90, 45);

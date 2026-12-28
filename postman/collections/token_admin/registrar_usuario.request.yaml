@@ -1,0 +1,13 @@
+$kind: http-request
+url: localhost:8080/auth/registrar
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "nome": "Otavio",
+        "idade": 22,
+        "login": "otavio",
+        "senha": 123456
+    }
+order: 4000

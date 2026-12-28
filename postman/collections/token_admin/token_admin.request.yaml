@@ -1,0 +1,15 @@
+$kind: http-request
+url: http://localhost:8080/produtos
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "nome": "Iphone",
+        "preco": 7500
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_1cn8}}"
+order: 6000
