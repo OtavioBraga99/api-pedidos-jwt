@@ -38,6 +38,10 @@ public class Produtos {
         this.quantidade -= quantidadePedido;
     }
 
+    public void reporEstoque(Integer quantidadePedido) {
+        this.quantidade += quantidadePedido;
+    }
+
     public Long getId() {
         return id;
     }

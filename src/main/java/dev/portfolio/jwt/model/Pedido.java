@@ -66,6 +66,10 @@ public class Pedido {
         return status;
     }
 
+    public void setStatus(StatusPedido status) {
+        this.status = status;
+    }
+
     public List<ItemPedido> getItens() {
         return itens;
     }

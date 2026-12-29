@@ -58,6 +58,7 @@ public class ProdutoService {
         produtos.setNome(dto.nome());
         produtos.setPreco(dto.preco());
         produtos.setQuantidade(dto.quantidade());
+        produtos.setImagemUrl(dto.imagemUrl());
 
         return ProdutosMapper.toDTO(produtos);
     }

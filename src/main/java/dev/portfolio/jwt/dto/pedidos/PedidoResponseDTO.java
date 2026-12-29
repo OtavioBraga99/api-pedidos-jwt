@@ -15,13 +15,13 @@ public record PedidoResponseDTO(
         List<ItemResponseDTO> itens,
         BigDecimal total
 ) {
-    public static PedidoResponseDTO from (Pedido pedidos) {
+    public static PedidoResponseDTO from (Pedido pedido) {
         return new PedidoResponseDTO(
-                pedidos.getId(),
-                pedidos.getDataPedido(),
-                pedidos.getStatus(),
-                pedidos.getItens().stream().map(ItemResponseDTO::from).toList(),
-                pedidos.getTotal()
+                pedido.getId(),
+                pedido.getDataPedido(),
+                pedido.getStatus(),
+                pedido.getItens().stream().map(ItemResponseDTO::from).toList(),
+                pedido.getTotal()
         );
     }
 }

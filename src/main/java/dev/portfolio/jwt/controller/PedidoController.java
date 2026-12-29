@@ -44,4 +44,13 @@ public class PedidoController {
 
         return ResponseEntity.ok(pedidos);
     }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<PedidoResponseDTO> cancelar(
+            @AuthenticationPrincipal Usuario usuario,
+            @PathVariable Long id)
+    {
+        var pedido = service.cancelarPedido(usuario, id);
+        return ResponseEntity.ok(PedidoResponseDTO.from(pedido));
+    }
 }
