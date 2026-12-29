@@ -1,5 +1,6 @@
 package dev.portfolio.jwt.model;
 
+import dev.portfolio.jwt.dto.produtos.ProdutosRequestDTO;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
@@ -18,14 +19,16 @@ public class Produtos {
 
     private Integer quantidade;
 
+    private String imagemUrl;
+
     public Produtos() {
     }
 
-    public Produtos(Long id, String nome, BigDecimal preco, Integer quantidade) {
-        this.id = id;
-        this.nome = nome;
-        this.preco = preco;
-        this.quantidade = quantidade;
+    public Produtos(ProdutosRequestDTO dto) {
+        this.nome = dto.nome();
+        this.preco = dto.preco();
+        this.quantidade = dto.quantidade();
+        this.imagemUrl = dto.imagemUrl();
     }
 
     public void abaixarEstoque(Integer quantidadePedido) {
@@ -61,5 +64,13 @@ public class Produtos {
 
     public void setQuantidade(Integer quantidade){
         this.quantidade = quantidade;
+    }
+
+    public String getImagemUrl() {
+        return imagemUrl;
+    }
+
+    public void setImagemUrl(String imagemUrl) {
+        this.imagemUrl = imagemUrl;
     }
 }

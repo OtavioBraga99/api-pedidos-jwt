@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Pedidos</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="card">
+    <h1>API Pedidos</h1>
+
+    <div class="abas">
+        <button id="aba-login" class="ativa">Login</button>
+        <button id="aba-registro">Registrar</button>
+    </div>
+
+    <form id="form-login">
+        <label>Login
+            <input type="text" id="login-usuario" required>
+        </label>
+        <label>Senha
+            <input type="password" id="login-senha" required>
+        </label>
+        <button type="submit">Entrar</button>
+    </form>
+
+    <form id="form-registro" class="oculto">
+        <label>Nome
+            <input type="text" id="registro-nome" placeholder="Seu nome" required>
+        </label>
+        <label>Idade
+            <input type="number" id="registro-idade" placeholder="Sua idade" required>
+        </label>
+        <label>Login
+            <input type="text" id="registro-login" placeholder="Crie um login" required>
+        </label>
+        <label>Senha
+            <input type="password" id="registro-senha" placeholder="Crie uma senha" required>
+        </label>
+        <button type="submit">Criar conta</button>
+    </form>
+
+    <p id="mensagem"></p>
+</main>
+
+<script src="js/auth.js"></script>
+</body>
+</html>

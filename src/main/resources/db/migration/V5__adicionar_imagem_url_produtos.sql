@@ -1,0 +1,15 @@
+UPDATE produtos SET imagem_url = 'img/teclado-mecanico.png' WHERE nome = 'Teclado Mecânico';
+UPDATE produtos SET imagem_url = '/img/mouse-gamer.png' WHERE nome = 'Mouse Gamer';
+UPDATE produtos SET imagem_url = '/img/monitor-24-polegadas.png' WHERE nome = 'Monitor 24 Polegadas';
+UPDATE produtos SET imagem_url = '/img/cadeira-gamer.png' WHERE nome = 'Cadeira Gamer';
+UPDATE produtos SET imagem_url = '/img/headset-bluetooth.png' WHERE nome = 'Headset Bluetooth';
+UPDATE produtos SET imagem_url = '/img/notebook.png' WHERE nome = 'Notebook';
+UPDATE produtos SET imagem_url = '/img/ssd-1tb.png' WHERE nome = 'SSD 1TB';
+UPDATE produtos SET imagem_url = '/img/memoria-ram-16gb.png' WHERE nome = 'Memória RAM 16GB';
+UPDATE produtos SET imagem_url = '/img/placa-de-video.png' WHERE nome = 'Placa de Vídeo';
+UPDATE produtos SET imagem_url = '/img/fonte-650w.png' WHERE nome = 'Fonte 650W';
+UPDATE produtos SET imagem_url = '/img/gabinete.png' WHERE nome = 'Gabinete ATX';
+UPDATE produtos SET imagem_url = '/img/hub-usb.png' WHERE nome = 'Hub USB';
+UPDATE produtos SET imagem_url = '/img/microfone-usb.png' WHERE nome = 'Microfone USB';
+UPDATE produtos SET imagem_url = '/img/mousepad-grande.png' WHERE nome = 'Mousepad Grande';
+UPDATE produtos SET imagem_url = '/img/webcam-full-hd.png' WHERE nome = 'Webcam Full HD';

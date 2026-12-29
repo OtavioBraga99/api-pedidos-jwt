@@ -13,7 +13,8 @@ public class ProdutosMapper {
                 produtos.getId(),
                 produtos.getNome(),
                 produtos.getPreco(),
-                produtos.getQuantidade()
+                produtos.getQuantidade(),
+                produtos.getImagemUrl()
         );
     }
 }

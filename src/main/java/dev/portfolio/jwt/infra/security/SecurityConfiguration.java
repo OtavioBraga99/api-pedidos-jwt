@@ -39,6 +39,8 @@ public class SecurityConfiguration {
                         .requestMatchers(HttpMethod.POST, "/produtos").hasRole("ADMIN")
                         //Somente usuarios logados podem fazer pedidos
                         .requestMatchers(HttpMethod.POST,  "/pedidos").hasRole("USUARIO")
+                        //Permissão para a interface
+                        .requestMatchers("/", "/produtos.html", "/index.html", "/css/**", "/js/**", "/img/***").permitAll()
                         .anyRequest().authenticated()
                 )
                 .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))

@@ -18,6 +18,8 @@ public record ProdutosRequestDTO(
 
         @NotNull(message = "Quantidade obrigatoria")
         @PositiveOrZero(message = "A quantidade não pode ser negativa")
-        Integer quantidade
+        Integer quantidade,
+
+        String imagemUrl
 ) {
 }
