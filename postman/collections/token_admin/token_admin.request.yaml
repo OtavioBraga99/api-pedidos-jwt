@@ -1,15 +1,17 @@
 $kind: http-request
-url: http://localhost:8080/produtos
-method: POST
+url: http://localhost:8080/pedidos/1
+method: PATCH
 body:
   type: json
   content: |-
     {
         "nome": "Iphone",
-        "preco": 7500
+        "preco": 7500,
+        "quantidade": 5,
+        "imagemUrl": "file:///home/otaviobraga/Documentos/Projetos/jwt/src/main/resources/static/img/iphone-pro-max-12.png"
     }
 auth:
   type: bearer
   credentials:
-    token: "{{json_web_token_1cn8}}"
+    token: "{{json_web_token_16ri}}"
 order: 6000

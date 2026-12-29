@@ -36,3 +36,12 @@ variables:
   - key: auth_secret_1520
     secret: true
     disabled: false
+  - key: json_web_token_0aqm
+    secret: true
+    disabled: false
+  - key: json_web_token_0k9x
+    secret: true
+    disabled: false
+  - key: json_web_token_16ri
+    secret: true
+    disabled: false

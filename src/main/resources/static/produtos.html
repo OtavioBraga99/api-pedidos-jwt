@@ -9,7 +9,10 @@
 <body class="pagina-loja">
 <header class="topo">
     <h1>Produtos</h1>
-    <button id="btn-sair">Sair</button>
+    <div class="topo-acoes">
+        <button id="btn-carrinho">Carrinho (<span id="carrinho-contador">0</span>)</button>
+        <button id="btn-sair">Sair</button>
+    </div>
 </header>
 
 <main class="conteudo">
@@ -17,6 +20,22 @@
     <div id="paginacao" class="paginacao"></div>
     <p id="mensagem"></p>
 </main>
+
+<div id="carrinho-fundo" class="carrinho-fundo oculto"></div>
+
+<aside id="carrinho-painel" class="carrinho-painel oculto">
+    <div class="carrinho-cabecalho">
+        <h2>Seu carrinho</h2>
+        <button id="btn-fechar-carrinho">Fechar</button>
+    </div>
+
+    <div id="carrinho-itens"></div>
+
+    <div class="carrinho-rodape">
+        <p class="carrinho-total">Total: <strong id="carrinho-total">R$ 0,00</strong></p>
+        <button id="btn-finalizar" class="btn-finalizar">Finalizar compra</button>
+    </div>
+</aside>
 
 <script src="js/produtos.js"></script>
 </body>
