@@ -10,12 +10,21 @@
 <header class="topo">
     <h1>Produtos</h1>
     <div class="topo-acoes">
-        <button id="btn-carrinho">Carrinho (<span id="carrinho-contador">0</span>)</button>
+        <button id="btn-novo-produto" class="oculto">Novo produto</button>
+        <a href="pedidos.html" class="btn-topo">Meus pedidos</a>
+        <button id="btn-carrinho">Carrinho
+            <span
+                    id="carrinho-contador" class="contador">0
+            </span>
+        </button>
         <button id="btn-sair">Sair</button>
     </div>
 </header>
 
 <main class="conteudo">
+    <div class="busca">
+        <input type="text" id="busca-produto" placeholder="Buscar produto pelo nome...">
+    </div>
     <div id="lista-produtos" class="grade"></div>
     <div id="paginacao" class="paginacao"></div>
     <p id="mensagem"></p>
@@ -36,6 +45,29 @@
         <button id="btn-finalizar" class="btn-finalizar">Finalizar compra</button>
     </div>
 </aside>
+
+<div id="produto-fundo" class="modal-fundo oculto"></div>
+<div id="produto-formulario" class="modal oculto">
+    <h2 id="produto-formulario-titulo">Novo produto</h2>
+    <form id="form-produto">
+        <label>Nome
+            <input type="text" id="campo-nome" required maxlength="150">
+        </label>
+        <label>Preço
+            <input type="number" id="campo-preco" required min="0.01" step="0.01">
+        </label>
+        <label>Quantidade em estoque
+            <input type="number" id="campo-quantidade" required min="0" step="1">
+        </label>
+        <label>URL da imagem (opcional)
+            <input type="url" id="campo-imagem">
+        </label>
+        <div class="modal-acoes">
+            <button type="button" id="btn-cancelar-produto">Cancelar</button>
+            <button type="submit" id="btn-salvar-produto">Salvar</button>
+        </div>
+    </form>
+</div>
 
 <script src="js/produtos.js"></script>
 </body>

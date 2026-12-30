@@ -9,16 +9,50 @@ document.getElementById('btn-sair').addEventListener('click', () => {
     window.location.href = 'index.html';
 });
 
+// ---------- Admin: leitura da role do token ----------
+function lerRoleDoToken() {
+    try {
+        const payload = token.split('.')[1];
+        const json = atob(payload.replace(/-/g, '+').replace(/_/g, '/'));
+        return JSON.parse(json).role;
+    } catch {
+        return null;
+    }
+}
+
+const ehAdmin = lerRoleDoToken() === 'ADMIN';
+
+if (ehAdmin) {
+    document.getElementById('btn-novo-produto').classList.remove('oculto');
+}
+
+// ---------- Produtos ----------
 const ITENS_POR_PAGINA = 12;
 let produtos = [];
 let paginaAtual = 1;
+let termoBusca = '';
+
+function produtosFiltrados() {
+    const termo = termoBusca.trim().toLowerCase();
+    if (!termo) return produtos;
+    return produtos.filter(p => p.nome.toLowerCase().includes(termo));
+}
+
+function formatarPreco(valor) {
+    return 'R$ ' + valor.toFixed(2).replace('.', ',');
+}
 
 function renderizarPagina() {
     const lista = document.getElementById('lista-produtos');
     lista.innerHTML = '';
 
+    const filtrados = produtosFiltrados();
     const inicio = (paginaAtual - 1) * ITENS_POR_PAGINA;
-    const produtosDaPagina = produtos.slice(inicio, inicio + ITENS_POR_PAGINA);
+    const produtosDaPagina = filtrados.slice(inicio, inicio + ITENS_POR_PAGINA);
+
+    if (produtosDaPagina.length === 0) {
+        lista.innerHTML = '<p>Nenhum produto encontrado.</p>';
+    }
 
     produtosDaPagina.forEach(produto => {
         const imagem = produto.imagemUrl
@@ -30,8 +64,14 @@ function renderizarPagina() {
             <img src="${imagem}" alt="${produto.nome}">
             <div class="produto-info">
                 <h3>${produto.nome}</h3>
-                <p class="preco">R$ ${produto.preco.toFixed(2).replace('.', ',')}</p>
+                <p class="preco">${formatarPreco(produto.preco)}</p>
                 <button class="btn-comprar" data-id="${produto.id}">Adicionar ao carrinho</button>
+                ${ehAdmin ? `
+                    <div class="produto-admin-acoes">
+                        <button class="btn-editar" data-acao-admin="editar" data-id="${produto.id}">Editar</button>
+                        <button class="btn-excluir" data-acao-admin="excluir" data-id="${produto.id}">Excluir</button>
+                    </div>
+                ` : ''}
             </div>
         `;
         lista.appendChild(card);
@@ -41,7 +81,7 @@ function renderizarPagina() {
 }
 
 function renderizarPaginacao() {
-    const totalPaginas = Math.ceil(produtos.length / ITENS_POR_PAGINA);
+    const totalPaginas = Math.ceil(produtosFiltrados().length / ITENS_POR_PAGINA);
     const paginacao = document.getElementById('paginacao');
     paginacao.innerHTML = '';
 
@@ -94,15 +134,18 @@ async function carregarProdutos() {
 
 carregarProdutos();
 
+// ---------- Busca ----------
+document.getElementById('busca-produto').addEventListener('input', (evento) => {
+    termoBusca = evento.target.value;
+    paginaAtual = 1;
+    renderizarPagina();
+});
+
 // ---------- Carrinho ----------
 let carrinho = JSON.parse(localStorage.getItem('carrinho') || '[]');
 
 function salvarCarrinho() {
     localStorage.setItem('carrinho', JSON.stringify(carrinho));
-}
-
-function formatarPreco(valor) {
-    return 'R$ ' + valor.toFixed(2).replace('.', ',');
 }
 
 function adicionarAoCarrinho(id) {
@@ -251,4 +294,86 @@ document.getElementById('btn-finalizar').addEventListener('click', async () => {
         botao.disabled = carrinho.length === 0;
         botao.textContent = 'Finalizar compra';
     }
+});
+
+// ---------- Admin: produtos ----------
+let produtoEditandoId = null;
+
+function abrirFormularioProduto(produto = null) {
+    produtoEditandoId = produto ? produto.id : null;
+    document.getElementById('produto-formulario-titulo').textContent =
+        produto ? 'Editar produto' : 'Novo produto';
+    document.getElementById('campo-nome').value = produto?.nome || '';
+    document.getElementById('campo-preco').value = produto?.preco ?? '';
+    document.getElementById('campo-quantidade').value = produto?.quantidade ?? '';
+    document.getElementById('campo-imagem').value = produto?.imagemUrl || '';
+    document.getElementById('produto-fundo').classList.remove('oculto');
+    document.getElementById('produto-formulario').classList.remove('oculto');
+}
+
+function fecharFormularioProduto() {
+    document.getElementById('produto-fundo').classList.add('oculto');
+    document.getElementById('produto-formulario').classList.add('oculto');
+}
+
+document.getElementById('btn-novo-produto').addEventListener('click', () => abrirFormularioProduto());
+document.getElementById('btn-cancelar-produto').addEventListener('click', fecharFormularioProduto);
+document.getElementById('produto-fundo').addEventListener('click', fecharFormularioProduto);
+
+document.getElementById('lista-produtos').addEventListener('click', async (evento) => {
+    const botao = evento.target.closest('button[data-acao-admin]');
+    if (!botao) return;
+
+    const id = Number(botao.dataset.id);
+    const produto = produtos.find(p => p.id === id);
+    if (!produto) return;
+
+    if (botao.dataset.acaoAdmin === 'editar') {
+        abrirFormularioProduto(produto);
+        return;
+    }
+
+    if (!confirm(`Excluir "${produto.nome}"?`)) return;
+
+    const resposta = await fetch(`/produtos/${id}`, {
+        method: 'DELETE',
+        headers: { 'Authorization': 'Bearer ' + token }
+    });
+
+    if (!resposta.ok && resposta.status !== 404) {
+        alert('Erro ao excluir: ' + resposta.status);
+        return;
+    }
+
+    carregarProdutos();
+});
+
+document.getElementById('form-produto').addEventListener('submit', async (evento) => {
+    evento.preventDefault();
+
+    const dados = {
+        nome: document.getElementById('campo-nome').value.trim(),
+        preco: Number(document.getElementById('campo-preco').value),
+        quantidade: Number(document.getElementById('campo-quantidade').value),
+        imagemUrl: document.getElementById('campo-imagem').value.trim() || null
+    };
+
+    const editando = produtoEditandoId !== null;
+    const resposta = await fetch(editando ? `/produtos/${produtoEditandoId}` : '/produtos', {
+        method: editando ? 'PUT' : 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + token
+        },
+        body: JSON.stringify(dados)
+    });
+
+    if (!resposta.ok) {
+        const erro = await resposta.json().catch(() => null);
+        alert(erro?.mensagem || 'Erro ao salvar: ' + resposta.status);
+        return;
+    }
+
+    fecharFormularioProduto();
+    carregarProdutos();
 });
