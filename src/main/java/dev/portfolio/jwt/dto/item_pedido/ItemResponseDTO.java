@@ -7,6 +7,7 @@ import java.math.BigDecimal;
 public record ItemResponseDTO(
         Long produtoId,
         String nomeProduto,
+        String imagemUrl,
         Integer quantidade,
         BigDecimal precoUnitario,
         BigDecimal subtotal
@@ -15,6 +16,7 @@ public record ItemResponseDTO(
         return new ItemResponseDTO(
                 item.getProdutos().getId(),
                 item.getProdutos().getNome(),
+                item.getProdutos().getImagemUrl(),
                 item.getQuantidade(),
                 item.getPrecoUnitario(),
                 item.getSubtotal()

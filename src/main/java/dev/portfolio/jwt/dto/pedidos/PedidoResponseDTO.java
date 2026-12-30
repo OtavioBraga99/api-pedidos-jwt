@@ -10,6 +10,7 @@ import java.util.List;
 
 public record PedidoResponseDTO(
         Long id,
+        String clienteNome,
         LocalDateTime dataPedido,
         StatusPedido status,
         List<ItemResponseDTO> itens,
@@ -18,6 +19,7 @@ public record PedidoResponseDTO(
     public static PedidoResponseDTO from (Pedido pedido) {
         return new PedidoResponseDTO(
                 pedido.getId(),
+                pedido.getUsuario().getNome(),
                 pedido.getDataPedido(),
                 pedido.getStatus(),
                 pedido.getItens().stream().map(ItemResponseDTO::from).toList(),

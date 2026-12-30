@@ -121,4 +121,29 @@ public class PedidoService {
         }
         return itensAgrupados;
     }
+
+    public List<Pedido> listarTodosPedidos() {
+        return repository.findAllByOrderByDataPedidoDesc();
+    }
+
+    public Pedido atualizarStatus(Long id, StatusPedido novoStatus){
+        Pedido pedido = repository.findById(id)
+                .orElseThrow(() -> new PedidoNaoEncontradoException(
+                        "Pedido não encontrado"));
+
+        boolean transacaoValida = switch (pedido.getStatus()) {
+            case CRIADO -> novoStatus == StatusPedido.PAGO;
+            case PAGO -> novoStatus == StatusPedido.ENVIADO;
+            case ENVIADO -> novoStatus == StatusPedido.ENTREGUE;
+            case ENTREGUE, CANCELADO -> false;
+        };
+
+        if (!transacaoValida) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Não é possível mudar de " + pedido.getStatus() + " para " + novoStatus);
+        }
+
+        pedido.setStatus(novoStatus);
+        return repository.save(pedido);
+    }
 }
